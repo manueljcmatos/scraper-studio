@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScraperStudio &mdash; Visual Web Scraper Builder</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="landing">
+
+    <!-- ───────────────────── NAV ───────────────────── -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">&#9670;</span>
+            <span class="logo-text">Scraper<strong>Studio</strong></span>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#api">API</a>
+            <a href="/dashboard" class="btn btn-primary btn-sm">Open Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- ───────────────────── HERO ───────────────────── -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Open Source &bull; MIT License</div>
+            <h1>Web Scraping,<br /><span class="gradient-text">Simplified.</span></h1>
+            <p class="hero-subtitle">
+                Point, click, and extract data from any website. No coding required.
+                Build powerful scrapers visually with CSS selectors, pagination,
+                scheduled runs, and export to CSV, JSON, or Excel.
+            </p>
+            <div class="hero-actions">
+                <a href="/dashboard" class="btn btn-primary btn-lg">
+                    <span>Launch Dashboard</span>
+                    <span class="btn-arrow">&rarr;</span>
+                </a>
+                <a href="#how-it-works" class="btn btn-outline btn-lg">See How It Works</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">10+</span>
+                    <span class="stat-label">Export Formats</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">REST</span>
+                    <span class="stat-label">API Included</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">&infin;</span>
+                    <span class="stat-label">Pages Supported</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-titlebar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="code-title">scraper-studio &mdash; preview</span>
+                </div>
+                <pre class="code-body"><code><span class="kw">POST</span> /api/scrape
+{
+  <span class="str">"url"</span>: <span class="str">"https://example.com/products"</span>,
+  <span class="str">"selectors"</span>: [
+    { <span class="str">"name"</span>: <span class="str">"title"</span>,   <span class="str">"selector"</span>: <span class="str">"h2.name"</span> },
+    { <span class="str">"name"</span>: <span class="str">"price"</span>,   <span class="str">"selector"</span>: <span class="str">".price"</span>  },
+    { <span class="str">"name"</span>: <span class="str">"rating"</span>,  <span class="str">"selector"</span>: <span class="str">".stars"</span>  }
+  ]
+}
+
+<span class="cmt">// Response &rarr; 42 items extracted</span>
+{
+  <span class="str">"success"</span>: <span class="kw">true</span>,
+  <span class="str">"count"</span>: <span class="num">42</span>,
+  <span class="str">"data"</span>: [ ... ]
+}</code></pre>
+            </div>
+        </div>
+    </header>
+
+    <!-- ───────────────────── FEATURES ───────────────────── -->
+    <section id="features" class="section">
+        <h2 class="section-title">Everything You Need</h2>
+        <p class="section-subtitle">A complete toolkit for web data extraction</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">&#9881;</div>
+                <h3>Visual Selector Builder</h3>
+                <p>Point-and-click interface to build CSS selectors. See matches highlighted in real time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128269;</div>
+                <h3>CSS &amp; XPath Support</h3>
+                <p>Use CSS selectors or XPath expressions. Full flexibility for any page structure.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128196;</div>
+                <h3>Pagination Handling</h3>
+                <p>Automatically follow "Next" links across multiple pages with configurable depth limits.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#9200;</div>
+                <h3>Scheduled Scraping</h3>
+                <p>Set up cron-based schedules. Run scrapers hourly, daily, or on a custom cadence.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128229;</div>
+                <h3>Multi-Format Export</h3>
+                <p>Download results as CSV, JSON, or Excel. One click to get your data ready to use.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128274;</div>
+                <h3>Proxy &amp; Throttling</h3>
+                <p>Rotate proxies, set request delays, and retry failed requests with exponential backoff.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#127760;</div>
+                <h3>JS Rendering</h3>
+                <p>Render JavaScript-heavy pages with Playwright. Scrape SPAs and dynamic content.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128640;</div>
+                <h3>REST API</h3>
+                <p>Full-featured API for programmatic access. Integrate scraping into your pipelines.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ───────────────────── HOW IT WORKS ───────────────────── -->
+    <section id="how-it-works" class="section section-dark">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Three steps to structured data</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Enter a URL</h3>
+                <p>Paste the URL of the page you want to scrape. ScraperStudio fetches and parses the HTML.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Build Selectors</h3>
+                <p>Add CSS selectors for each data field. Preview matching elements instantly.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Run &amp; Export</h3>
+                <p>Execute the scraper, review extracted data in a table, and export to your format of choice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ───────────────────── API SECTION ───────────────────── -->
+    <section id="api" class="section">
+        <h2 class="section-title">Developer API</h2>
+        <p class="section-subtitle">Integrate ScraperStudio into your workflows</p>
+        <div class="api-grid">
+            <div class="api-endpoint">
+                <span class="method post">POST</span>
+                <code>/api/scrape</code>
+                <span class="api-desc">Run a one-time scrape</span>
+            </div>
+            <div class="api-endpoint">
+                <span class="method post">POST</span>
+                <code>/api/scrape/preview</code>
+                <span class="api-desc">Preview selector matches</span>
+            </div>
+            <div class="api-endpoint">
+                <span class="method get">GET</span>
+                <code>/api/jobs</code>
+                <span class="api-desc">List scraping jobs</span>
+            </div>
+            <div class="api-endpoint">
+                <span class="method post">POST</span>
+                <code>/api/jobs</code>
+                <span class="api-desc">Create a new job</span>
+            </div>
+            <div class="api-endpoint">
+                <span class="method post">POST</span>
+                <code>/api/jobs/:id/run</code>
+                <span class="api-desc">Execute a saved job</span>
+            </div>
+            <div class="api-endpoint">
+                <span class="method get">GET</span>
+                <code>/api/export/:id?format=csv</code>
+                <span class="api-desc">Export results</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ───────────────────── FOOTER ───────────────────── -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="logo-icon">&#9670;</span>
+            <span>Scraper<strong>Studio</strong></span>
+            <span class="footer-sep">&bull;</span>
+            <span>MIT License</span>
+            <span class="footer-sep">&bull;</span>
+            <span>Built with Flask &amp; vanilla JS</span>
+        </div>
+    </footer>
+
+</body>
+</html>

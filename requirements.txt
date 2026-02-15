@@ -1,0 +1,6 @@
+flask>=3.0
+flask-cors>=4.0
+beautifulsoup4>=4.12
+requests>=2.31
+lxml>=4.9
+openpyxl>=3.1

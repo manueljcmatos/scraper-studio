@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard &mdash; ScraperStudio</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="dashboard-page">
+
+    <!-- ───── Top Bar ───── -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:.5rem;">
+                <span class="logo-icon">&#9670;</span>
+                <span class="logo-text">Scraper<strong>Studio</strong></span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <span class="nav-divider">|</span>
+            <span class="nav-status" id="statusIndicator">Ready</span>
+        </div>
+    </nav>
+
+    <!-- ───── Main Layout ───── -->
+    <main class="dashboard">
+
+        <!-- ===== LEFT: Scraper Builder ===== -->
+        <section class="panel panel-builder">
+            <h2 class="panel-title">Scraper Builder</h2>
+
+            <!-- URL Input -->
+            <div class="form-group">
+                <label for="targetUrl">Target URL</label>
+                <div class="input-row">
+                    <input type="url" id="targetUrl" class="input" placeholder="https://example.com/products" />
+                    <button class="btn btn-primary" id="btnFetchPreview">Fetch</button>
+                </div>
+            </div>
+
+            <!-- Selectors -->
+            <div class="form-group">
+                <div class="label-row">
+                    <label>Selectors</label>
+                    <button class="btn btn-sm btn-outline" id="btnAddSelector">+ Add Field</button>
+                </div>
+                <div id="selectorList" class="selector-list">
+                    <!-- Selector rows injected by JS -->
+                </div>
+            </div>
+
+            <!-- Options Accordion -->
+            <details class="options-panel">
+                <summary>Advanced Options</summary>
+                <div class="options-grid">
+                    <div class="form-group">
+                        <label for="optPagination">Pagination Selector</label>
+                        <input type="text" id="optPagination" class="input" placeholder="a.next-page" />
+                    </div>
+                    <div class="form-group">
+                        <label for="optMaxPages">Max Pages</label>
+                        <input type="number" id="optMaxPages" class="input" value="1" min="1" max="50" />
+                    </div>
+                    <div class="form-group">
+                        <label for="optDelay">Delay (seconds)</label>
+                        <input type="number" id="optDelay" class="input" value="1" min="0" max="30" step="0.5" />
+                    </div>
+                    <div class="form-group">
+                        <label for="optProxy">Proxy URL</label>
+                        <input type="text" id="optProxy" class="input" placeholder="http://proxy:8080" />
+                    </div>
+                </div>
+            </details>
+
+            <!-- Actions -->
+            <div class="builder-actions">
+                <button class="btn btn-primary btn-lg" id="btnRunScrape">
+                    <span class="btn-icon">&#9654;</span> Run Scraper
+                </button>
+                <button class="btn btn-outline" id="btnSaveJob">Save as Job</button>
+            </div>
+        </section>
+
+        <!-- ===== RIGHT: Results ===== -->
+        <section class="panel panel-results">
+            <div class="results-header">
+                <h2 class="panel-title">Results</h2>
+                <div class="results-actions" id="exportActions" style="display:none;">
+                    <span class="result-count" id="resultCount">0 rows</span>
+                    <button class="btn btn-sm btn-outline" data-format="json">JSON</button>
+                    <button class="btn btn-sm btn-outline" data-format="csv">CSV</button>
+                    <button class="btn btn-sm btn-outline" data-format="excel">Excel</button>
+                </div>
+            </div>
+
+            <!-- Preview / Results tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="preview">Preview</button>
+                <button class="tab" data-tab="table">Table</button>
+                <button class="tab" data-tab="raw">Raw JSON</button>
+            </div>
+
+            <div class="tab-content" id="tabPreview">
+                <div class="empty-state" id="previewEmpty">
+                    <div class="empty-icon">&#128269;</div>
+                    <p>Enter a URL and add selectors to see a live preview.</p>
+                </div>
+                <div id="previewResults" class="preview-list" style="display:none;"></div>
+            </div>
+
+            <div class="tab-content" id="tabTable" style="display:none;">
+                <div class="table-wrap">
+                    <table class="data-table" id="dataTable">
+                        <thead id="dataTableHead"></thead>
+                        <tbody id="dataTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tabRaw" style="display:none;">
+                <pre class="raw-json" id="rawJson">[]</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Saved Jobs Drawer ===== -->
+    <aside class="jobs-drawer" id="jobsDrawer">
+        <div class="drawer-header">
+            <h3>Saved Jobs</h3>
+            <button class="btn btn-sm btn-outline" id="btnToggleJobs">&#9776;</button>
+        </div>
+        <div class="jobs-list" id="jobsList"></div>
+    </aside>
+
+    <!-- ===== Toast Notification ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
